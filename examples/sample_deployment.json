@@ -1,0 +1,55 @@
+{
+  "project": "TokenForge Sample Deployment",
+  "network": "localhost",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "tokens": [
+    {
+      "type": "erc20",
+      "name": "Governance Token",
+      "symbol": "GOV",
+      "supply": "50000000",
+      "mintable": true,
+      "burnable": true,
+      "description": "DAO governance token for voting rights"
+    },
+    {
+      "type": "erc20",
+      "name": "Reward Token",
+      "symbol": "RWD",
+      "supply": "100000000",
+      "mintable": true,
+      "burnable": false,
+      "description": "Platform reward token distributed to active users"
+    },
+    {
+      "type": "erc721",
+      "name": "Membership NFT",
+      "symbol": "MEMBER",
+      "maxSupply": 10000,
+      "mintPrice": "0.05",
+      "royaltyBps": 500,
+      "baseURI": "https://api.example.com/membership/",
+      "description": "Membership NFT granting platform access"
+    },
+    {
+      "type": "erc1155",
+      "name": "Game Items",
+      "uri": "https://api.example.com/game/{id}",
+      "contractURI": "https://api.example.com/game-contract",
+      "items": [
+        { "id": 1, "name": "Sword", "maxSupply": 1000, "price": "0.01" },
+        { "id": 2, "name": "Shield", "maxSupply": 500, "price": "0.02" },
+        { "id": 3, "name": "Potion", "maxSupply": 0, "price": "0.001" }
+      ],
+      "description": "In-game items as multi-tokens"
+    }
+  ],
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "gasLimit": "auto",
+    "confirmations": 2
+  }
+}

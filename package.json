@@ -1,0 +1,53 @@
+{
+  "name": "tokenforge",
+  "version": "1.0.0",
+  "description": "Smart contract token deployment toolkit — ERC20/721/1155 deployer, gas optimizer, verification, batch operations",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.ts",
+    "verify": "hardhat run scripts/verify.ts",
+    "batch-deploy": "hardhat run scripts/batch-deploy.ts",
+    "forge": "hardhat forge",
+    "inspect": "hardhat inspect",
+    "optimize": "hardhat optimize",
+    "lint": "solhint 'contracts/**/*.sol'",
+    "clean": "hardhat clean",
+    "build": "tsc && hardhat compile"
+  },
+  "keywords": [
+    "solidity",
+    "hardhat",
+    "erc20",
+    "erc721",
+    "erc1155",
+    "token-deployer",
+    "smart-contracts",
+    "ethereum"
+  ],
+  "author": "Ykur0x",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.0",
+    "@nomicfoundation/hardhat-verify": "^2.0.0",
+    "@typechain/hardhat": "^9.0.0",
+    "@typechain/ethers-v6": "^0.5.0",
+    "@types/chai": "^4.3.0",
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^20.0.0",
+    "chai": "^4.3.0",
+    "hardhat": "^2.19.0",
+    "hardhat-gas-reporter": "^1.0.0",
+    "solidity-coverage": "^0.8.0",
+    "ts-node": "^10.9.0",
+    "typechain": "^8.3.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "ethers": "^6.9.0"
+  }
+}
