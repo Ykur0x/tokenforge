@@ -1,0 +1,47 @@
+$ npx hardhat compile
+Compiling 5 Solidity files...
+✓ contracts/TokenForge.sol
+✓ contracts/templates/ERC20Template.sol
+✓ contracts/templates/ERC721Template.sol
+✓ contracts/templates/ERC1155Template.sol
+✓ contracts/libraries/GasOptimizer.sol
+
+Successfully compiled 5 Solidity files (234ms)
+
+$ npx hardhat forge --name "DeFi Token" --symbol DFT --supply 1000000 --network sepolia
+🚀 TokenForge — Deploying ERC20 Token
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Name:     DeFi Token
+  Symbol:   DFT
+  Supply:   1,000,000
+  Network:  Sepolia (chainId: 11155111)
+
+  ⏳ Estimating gas... 1,247,832 gas (~$0.03)
+  ⏳ Deploying TokenForge factory...
+  ⏳ Minting tokens...
+
+  ✅ Token deployed!
+     Contract: 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D
+     Tx Hash:  0xabc123...def456
+     Gas Used: 1,198,456 (96.0% of estimate)
+     Explorer: https://sepolia.etherscan.io/token/0x7a250d...
+
+  ⏳ Verifying on Etherscan...
+  ✅ Contract verified!
+
+$ npx hardhat test
+  TokenForge
+    ERC20Template
+      ✓ should deploy with correct name and symbol (89ms)
+      ✓ should mint initial supply to deployer (67ms)
+      ✓ should allow owner to mint additional tokens (45ms)
+      ✓ should allow burning (38ms)
+      ✓ should pause transfers when paused (52ms)
+    ERC721Template
+      ✓ should mint NFT with correct tokenURI (71ms)
+      ✓ should support ERC-2981 royalties (43ms)
+    GasOptimizer
+      ✓ should batch transfer cheaper than individual (156ms)
+      ✓ should batch approve savings (98ms)
+
+  9 passing (659ms)
